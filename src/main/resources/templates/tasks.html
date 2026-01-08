@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Tareas</title>
+
+    
+    <meta th:if="${!isAdmin}" http-equiv="refresh" content="3;url=/login"/>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            margin: 0;
+            background: #f5f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .card {
+            background: #c9c4c4c4;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #222;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 0.95rem;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 5px;
+            background: #2a5298;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e3c72;
+        }
+
+     
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal {
+            background: #f2f3f5;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .modal h3 {
+            margin-top: 0;
+            color: #333;
+        }
+
+        .modal p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        .modal small {
+            display: block;
+            margin-top: 1rem;
+            color: #777;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div class="card" th:if="${isAdmin}">
+    <h2>Registrar tarea</h2>
+
+    <form th:action="@{/tasks}" method="post" th:object="${task}">
+        <input type="text" th:field="*{title}" placeholder="Título" required />
+        <textarea th:field="*{description}" placeholder="Descripción"></textarea>
+        <button type="submit">Guardar</button>
+    </form>
+</div>
+
+
+<div class="overlay" th:if="${!isAdmin}">
+    <div class="modal">
+        <h3>Acceso restringido</h3>
+        <p>
+            Tu usuario no cuenta con permisos de administrador.<br>
+            Serás redirigido al inicio de sesión.
+        </p>
+        <small>Redirigiendo…</small>
+    </div>
+</div>
+
+</body>
+</html>

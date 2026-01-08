@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffffff, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: #c9c4c4c4;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .login-container h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .login-container input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .login-container input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            background: #2a5298;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .login-container button:hover {
+            background: #1e3c72;
+        }
+
+        .register-btn {
+            margin-top: 1rem;
+            background: #e0e0e0;
+            color: #333;
+        }
+
+        .register-btn:hover {
+            background: #cfcfcf;
+        }
+
+        .error {
+            color: #d32f2f;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .logout {
+            color: #388e3c;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+
+    <h2>Iniciar sesión</h2>
+
+    
+    <div th:if="${param.error}" class="error">
+        Usuario o contraseña incorrectos
+    </div>
+
+    
+    <div th:if="${param.logout}" class="logout">
+        Sesión cerrada correctamente
+    </div>
+
+   
+    <form th:action="@{/login}" method="post">
+        <input type="text" name="username" placeholder="Usuario" required>
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button type="submit">Entrar</button>
+    </form>
+
+   
+    <form th:action="@{/register}" method="get">
+        <button type="submit" class="register-btn">
+            Crear cuenta
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>
